@@ -1,0 +1,24 @@
+{
+  "name": "creditcardprocces",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon --exec tsx src/app.ts --quiet"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "axios": "^1.22.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "pug": "^3.0.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.23.15"
+  }
+}

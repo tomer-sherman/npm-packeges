@@ -9,17 +9,16 @@ class Scraper {
     public async getHtml(url: string): Promise<string> {
 
         const response = await axios.get<string>(url);
-        const html = response.data;
-        return html;
-
+        return response.data;
     }
 
     public getHttpsLinks(fullHtml: string): string[] {
 
-        const urls = fullHtml.match(/https?:\/\/[^\s"'<>]+/g) ?? [];
-        const unique = [...new Set(urls)];
-        unique.forEach(u => console.log(u));
-        return unique;
+        const $ = cheerio.load(fullHtml);
+
+        const links = $('a[href^="https://"]').map((_, el) => $(el).attr('href')) .get();
+        links.forEach(u => console.log(u));
+        return links;
     }
 
     public getHeaders(fullHtml: string): string[] {

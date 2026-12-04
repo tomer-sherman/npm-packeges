@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Credit Card Procces",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Generate payment form",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 149.9,\n  \"description\": \"Order #1042 - Online store\",\n  \"customerDetails\": \"John Doe, john.doe@example.com\",\n  \"items\": [\"Wireless Mouse\", \"USB-C Cable\", \"Laptop Stand\"],\n  \"secret\": \"my-webhook-signing-secret\",\n  \"custom\": \"orderId=1042\",\n  \"succesUrl\": \"http://localhost:3000/payment/success\",\n  \"failiureUrl\": \"http://localhost:3000/payment/failure\",\n  \"webhookDelay\": 5000,\n  \"domainUrl\": \"http://localhost:3000/api/payment-webhook\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "http://localhost:3040/api/get-payment-form",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3040",
+          "path": ["api", "get-payment-form"]
+        }
+      }
+    }
+  ]
+}

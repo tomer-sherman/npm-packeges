@@ -13,9 +13,8 @@ import { fsHelper } from "../util/fs-helper";
 
         const content = JSON.stringify(data, null, 2);
 
-        const folderPath = path.join(__dirname, "..", "..", "ScrapedDataa");
-        fsHelper.saveScrapedDataAsJson("scrapedWalla", content, folderPath);
-
+        const folderPath = path.join(__dirname, "..", "..", "public");
+        fsHelper.saveScrapedDataAsJson("scrapedWalla.json", content, folderPath);
 
     } catch (err: any) {
         console.log(err);
