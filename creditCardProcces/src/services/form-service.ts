@@ -11,7 +11,9 @@ class FormService {
         // Store session in the cache;
         const sessionUid = sessionCache.store(form);
 
-        const paymentFormUrl = "http://localhost:3040/api/form/" + sessionUid;
+        // PORT is set by startServer(), so the URL matches the port actually in use.
+        const port = process.env.PORT || "3040";
+        const paymentFormUrl = `http://localhost:${port}/api/form/` + sessionUid;
 
         return paymentFormUrl
     }

@@ -16,11 +16,11 @@ class CardProcces {
             card.validate()
         }
         catch (err: unknown) {
-            return { succes: false, redirectUrl: form.failiureUrl }
+            return { success: false, redirectUrl: form.failureUrl }
         };
 
         
-        return { succes: true, redirectUrl: form.succesUrl };
+        return { success: true, redirectUrl: form.successUrl };
     }
 
     

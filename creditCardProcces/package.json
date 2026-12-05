@@ -1,15 +1,39 @@
 {
-  "name": "creditcardprocces",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "start": "nodemon --exec tsx src/app.ts --quiet"
+  "name": "northwind-creditcard",
+  "version": "1.0.1",
+  "description": "Mock credit card processing REST API for local development - run it with one command.",
+  "main": "dist/app.js",
+  "types": "dist/app.d.ts",
+  "bin": {
+    "northwind-creditcard": "dist/cli.js"
   },
-  "keywords": [],
+  "files": [
+    "dist",
+    "views",
+    "pages",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "nodemon --exec tsx src/app.ts --quiet",
+    "build": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mock",
+    "credit-card",
+    "payment",
+    "payment-gateway",
+    "rest-api",
+    "webhook",
+    "cli",
+    "express"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "type": "commonjs",
   "dependencies": {
-    "@types/express": "^5.0.6",
     "axios": "^1.22.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
@@ -18,7 +42,10 @@
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
     "nodemon": "^3.1.14",
-    "tsx": "^4.23.15"
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

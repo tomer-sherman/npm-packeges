@@ -11,8 +11,8 @@ const paymentFormSchema = z.object({
     items: z.array(z.string()),
     secret: z.string().min(1).max(255),
     custom: z.string().min(1).max(269).optional(),
-    succesUrl: httpUrl,
-    failiureUrl: httpUrl,
+    successUrl: httpUrl,
+    failureUrl: httpUrl,
 
     webhookDelay: z.number().min(0).max(30000).default(5000).optional(),
     domainUrl: httpUrl
@@ -26,8 +26,8 @@ export class PaymentFormModel {
     public items: string[];
     public secret: string;
     public custom: string;
-    public succesUrl: string;
-    public failiureUrl: string;
+    public successUrl: string;
+    public failureUrl: string;
 
     // In ms
     public webhookDelay: number;
@@ -40,8 +40,8 @@ export class PaymentFormModel {
         this.items = form.items;
         this.secret = form.secret
         this.custom = form.custom;
-        this.succesUrl = form.succesUrl;
-        this.failiureUrl = form.failiureUrl;
+        this.successUrl = form.successUrl;
+        this.failureUrl = form.failureUrl;
         this.webhookDelay = form.webhookDelay
         this.domainUrl = form.domainUrl;
     }
